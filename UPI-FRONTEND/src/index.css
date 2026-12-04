@@ -1,0 +1,94 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* Enables the "dark" class on <html> to toggle dark mode manually (Tailwind v4 pattern) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-signal-50: #eef4ff;
+  --color-signal-500: #2f6fed;
+  --color-signal-600: #2559c9;
+  --color-signal-700: #1d47a3;
+
+  --color-risk-low: #16a34a;
+  --color-risk-medium: #d97706;
+  --color-risk-high: #ea580c;
+  --color-risk-critical: #dc2626;
+
+  --color-surface-dark: #12161f;
+  --color-surface-darker: #0a0e14;
+  --color-border-dark: #1e2530;
+
+  --color-surface-light: #ffffff;
+  --color-surface-lighter: #f5f6f8;
+  --color-border-light: #e4e7ec;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface-lighter);
+  color: #101828;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
+  background-color: var(--color-surface-darker);
+  color: #e7ebf1;
+}
+
+/* Thin, professional scrollbars to match the SOC-dashboard feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #7c879855;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7c879899;
+}
+
+.mono-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible keyboard focus everywhere for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-signal-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Dark theme for native select dropdowns */
+
+select {
+  color-scheme: dark;
+}
+
+select option {
+  background-color: #1f2937;
+  color: #ffffff;
+}
